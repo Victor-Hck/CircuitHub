@@ -1,0 +1,19 @@
+[Unit]
+Description=CircuitLab IoT dashboard
+After=network-online.target mosquitto.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+# Ajuste usuário, grupo e diretório para a instalação real.
+User=pi
+Group=pi
+WorkingDirectory=/opt/circuitlab
+EnvironmentFile=/opt/circuitlab/.env
+ExecStart=/usr/bin/node /opt/circuitlab/backend/server.js
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,25 @@
+{
+  "name": "circuitlab",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Monitoramento IoT local para laboratórios",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "scripts": {
+    "start": "node backend/server.js",
+    "simulate": "node simulator/index.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "dependencies": {
+    "dotenv": "^17.2.3",
+    "express": "^5.2.1",
+    "mqtt": "^5.14.1",
+    "socket.io": "^4.8.3"
+  },
+  "devDependencies": {
+    "aedes": "^2.2.1",
+    "socket.io-client": "^4.8.3"
+  }
+}
